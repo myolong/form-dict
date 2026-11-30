@@ -307,6 +307,7 @@ def cards(forms):
 
 
 AD = '<div class="ad-slot"></div>'
+ARTICLES = []  # 서류 작성 가이드 글 (양식 페이지 아래 '함께 읽으면 좋은 가이드'에 씀)
 
 
 def form_page(f, forms, menus):
@@ -337,6 +338,9 @@ def form_page(f, forms, menus):
     rel_html = ""
     if related:
         rel_html = f'<section class="related"><h2>함께 많이 찾는 양식</h2><ul class="cards">{cards(related)}</ul></section>'
+    garts = [a for a in ARTICLES if f["slug"] in a.get("related", [])]
+    if garts:
+        rel_html = f'<section class="related"><h2>함께 읽으면 좋은 가이드</h2><ul class="cards">{cards(garts)}</ul></section>' + rel_html
     panel = (
         f'<p class="saved-note">아래 칸은 비워 두고 <b>빈 서식 인쇄</b>를 누른 뒤 손으로 써 주세요.</p>'
         if blank_only else
@@ -441,6 +445,55 @@ def tool_page(t, menus):
                             path=t["path"], body=body, menus=menus, active=t["menu"], json_ld=lds, scripts=scripts))
 
 
+def read_articles():
+    """src/articles/<slug>/ = 서류 작성 가이드 글 (article.json·body.html), 주소는 /guide/<slug>/"""
+    arts = []
+    for d in sorted((SRC / "articles").iterdir()) if (SRC / "articles").exists() else []:
+        if not (d / "article.json").exists():
+            continue
+        a = json.loads((d / "article.json").read_text(encoding="utf-8"))
+        a["slug"] = d.name
+        a["path"] = f"/guide/{d.name}/"
+        a["menu"] = "guide"
+        a["adir"] = d
+        arts.append(a)
+    return sorted(arts, key=lambda a: (a.get("order", 0), a["slug"]))
+
+
+def article_page(a, listed, menus):
+    d = a["adir"]
+    pub, mod = page_dates(d / "article.json", d / "body.html")
+    LASTMOD[a["path"]] = mod
+    faq = a.get("faq", [])
+    faq_html = ('<h2>자주 묻는 질문</h2><div class="faq">' + "".join(
+        f"<details><summary>{esc(q)}</summary><p>{x}</p></details>" for q, x in faq) + "</div>") if faq else ""
+    inner = (d / "body.html").read_text(encoding="utf-8").replace('href="/', f'href="{BASE_PATH}/')
+    rel = [f for f in listed if f.get("slug") in a.get("related", [])]
+    rel_html = f'<section class="related"><h2>이 글에 나온 양식</h2><ul class="cards">{cards(rel)}</ul></section>' if rel else ""
+    body = f"""
+<div class="crumbs"><a href="{url('/')}">홈</a> › <a href="{url('/guide/')}">서류 작성 가이드</a></div>
+<h1>{esc(a['h1'])}</h1>
+<p class="lead">{esc(a['lead'])}</p>
+{date_line(pub, mod)}
+<article class="article" style="margin-top:0">
+{inner}
+{AD}
+{faq_html}
+{sources_html(a.get("sources", []))}
+</article>
+{rel_html}
+"""
+    lds = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["description"],
+            "inLanguage": "ko", "datePublished": pub, "dateModified": mod, "mainEntityOfPage": SITE_URL + a["path"],
+            "author": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"},
+            "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"}}]
+    if faq:
+        lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", x)}} for q, x in faq]})
+    write(a["path"], layout(title=a["seo_title"], page_title=f'{a["seo_title"]} | {SITE_NAME}', description=a["description"],
+                            path=a["path"], body=body, menus=menus, active="guide", json_ld=lds))
+
+
 def static_page(path, title, description, inner, menus, noindex=False):
     write(path, layout(title=title, description=description, path=path, menus=menus, noindex=noindex,
                        body=f'<article class="article" style="margin-top:0"><h1 style="margin-top:20px">{esc(title)}</h1>{inner}</article>'))
@@ -455,6 +508,7 @@ def main():
     (OUT / ".nojekyll").write_text("")
     menus = json.loads((SRC / "menus.json").read_text(encoding="utf-8"))
     forms = read_forms()
+    ARTICLES[:] = read_articles()
 
     for f in forms:
         form_page(f, forms, menus)
@@ -462,6 +516,10 @@ def main():
     for t in tools:
         tool_page(t, menus)
     listed = forms + tools   # 메뉴·홈 카드에는 도구도 함께 (도구는 메뉴 맨 앞)
+    articles = ARTICLES
+    for a in articles:
+        article_page(a, listed, menus)
+    listed = listed + articles
 
     # 메뉴 페이지
     for m in menus:
@@ -471,7 +529,8 @@ def main():
         body = f"""<div class="crumbs"><a href="{url('/')}">홈</a></div>
 <h1>{esc(m.get('h1', m['title'] + ' 양식'))}</h1>
 <p class="lead">{esc(m.get('lead', m['card'] + '. 칸만 채우면 A4 한 장으로 완성되고, 바로 인쇄하거나 PDF로 저장할 수 있어요.'))}</p>
-<ul class="cards">{cards(fs)}</ul>"""
+<ul class="cards">{cards(fs)}</ul>
+{'<article class="article">' + m['intro'].replace('href="/', 'href="' + BASE_PATH + '/') + '</article>' if m.get('intro') else ''}"""
         write(f"/{m['id']}/", layout(title=m.get("page_title", f"{m['title']} 양식 모음"), description=m.get("description", f"{m['card']} 무료 양식. 회원가입·다운로드 없이 칸만 채우면 바로 인쇄·PDF 저장."),
                                      path=f"/{m['id']}/", body=body, menus=menus, active=m["id"]))
 
@@ -496,15 +555,44 @@ def main():
                       json_ld=[{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}]))
 
     # 안내 페이지
-    static_page("/about/", "사이트 소개", f"{SITE_NAME} 소개", f"""
-<p>{esc(SITE_NAME)}은 자주 쓰는 문서 양식을 <b>회원가입이나 파일 다운로드 없이</b> 브라우저에서 바로 작성할 수 있게 만든 무료 사이트입니다.</p>
+    static_page("/about/", "사이트 소개", f"{SITE_NAME} 소개 — 만든 이유, 양식을 만드는 기준, 업데이트 기록", f"""
+<p>{esc(SITE_NAME)}은 자주 쓰는 문서 양식을 <b>회원가입이나 파일 다운로드 없이</b> 브라우저에서 바로 작성하고 A4로 인쇄할 수 있게 만든 무료 사이트입니다. 이름처럼 서류를 쓸 때 옆에 펴 두고 보는 '컨닝페이퍼'가 되는 것을 목표로 합니다.</p>
+<h2>왜 만들었나요</h2>
+<p>사직서나 위임장 하나를 쓰려고 검색하면 한글(HWP)이나 워드 파일을 내려받아야 하고, 휴대폰에서는 파일을 열기도 어려운 경우가 많습니다. 내려받은 양식도 어떤 칸에 무엇을 써야 하는지 설명이 없어 다시 검색하게 됩니다. {esc(SITE_NAME)}은 <b>칸을 채우는 화면, A4 미리보기, 칸별 작성법</b>을 한 페이지에 모아 이 과정을 한 번에 끝낼 수 있게 했습니다.</p>
+<h2>무엇을 할 수 있나요</h2>
 <ul>
-<li>칸을 채우면 오른쪽 A4 미리보기에 바로 반영됩니다.</li>
-<li>[인쇄 · PDF 저장]을 누르면 A4 한 장으로 인쇄되고, 인쇄 창에서 'PDF로 저장'을 고르면 파일로 저장됩니다.</li>
-<li>견적서·거래명세서는 합계와 부가세, 한글 금액(일금 ○○원정)을 자동으로 계산합니다.</li>
-<li>입력한 내용은 서버로 전송되지 않고, 사용하는 브라우저에만 임시 저장됩니다.</li>
+<li><b>회사·인사 서류</b>: 사직서, 근로계약서(연봉·알바), 재직·경력증명서, 경위서·시말서, 인수인계서</li>
+<li><b>약속·확인 서류</b>: 차용증, 위임장(일반·회사용·인감증명서), 합의서, 각서, 사실확인서, 내용증명</li>
+<li><b>거래 서류</b>: 견적서, 발주서, 거래명세서, 영수증 — 합계와 한글 금액(일금 ○○원정) 자동 계산</li>
+<li><b>결재·보고 서류</b>: 품의서, 지출결의서, 회의록, 업무일지, 영수증·사진 A4 붙이기</li>
+<li><b>이력서</b>: 이력서, 알바 이력서, 경력기술서</li>
+<li><b>개인·생활 양식</b>: 달력, 플래너, 습관 체크표, 가계부 정리, 명절 준비 양식</li>
+<li><b>어르신 두뇌 활동지</b>: 큰 글씨 계산, 숫자 잇기, 글자 찾기 등 매번 새로 만들어지는 활동지</li>
+<li><b><a href="{url('/guide/')}">서류 작성 가이드</a></b>: 어떤 서류를 언제, 어떤 순서로 쓰는지 정리한 글</li>
 </ul>
-<p>양식과 작성법은 일반적인 참고용입니다. 회사·기관에 정해진 양식이 있으면 그 양식을 우선 사용해 주세요.</p>
+<h2>양식을 만드는 기준</h2>
+<ol>
+<li><b>일반적으로 쓰이는 칸을 빠짐없이</b> — 같은 이름의 서류에 보통 들어가는 항목을 모아 칸을 구성하고, 칸마다 무엇을 써야 하는지 예시와 설명을 붙입니다.</li>
+<li><b>법령에 정해진 서식은 원문대로</b> — 인감증명서 위임장처럼 법령에 서식이 정해진 경우에는 국가법령정보센터의 원문 서식을 옮기고, 직접 손으로 써야 하는 서식은 입력 기능 없이 빈 서식만 제공합니다.</li>
+<li><b>확인한 내용만 적기</b> — 작성법에 법령 내용을 적을 때는 국가법령정보센터에서 조문을 확인하고 페이지 아래 '관련 공식 자료'에 출처를 남깁니다. 확인하지 못한 금액이나 기준은 적지 않습니다.</li>
+<li><b>A4 한 장에 맞추기</b> — 모든 양식을 실제로 PDF로 인쇄해 A4 한 장(여러 주를 뽑는 플래너는 예외)에 들어가는지 확인한 뒤 올립니다.</li>
+</ol>
+<h2>하지 않는 것</h2>
+<ul>
+<li>입력한 내용을 서버로 보내거나 저장하지 않습니다. 입력 내용은 쓰는 브라우저에만 임시로 남습니다.</li>
+<li>특정 상품·업체를 추천하거나 광고성 링크를 넣지 않습니다.</li>
+<li>개별 사건에 대한 법률·노무 판단을 하지 않습니다. 분쟁이 있으면 대한법률구조공단(132), 고용노동부 상담센터(1350) 같은 공공 상담 창구를 안내합니다.</li>
+</ul>
+<h2>최근 업데이트</h2>
+<ul>
+<li>2026년 11월: 서류 작성 가이드 메뉴 신설, 내용증명 양식 추가, 개인·생활 양식 디자인 변경</li>
+<li>2026년 11월: 설 명절 양식(세뱃돈 기록표·장보기 목록·차례 준비 체크리스트), 2027 달력·주간 플래너·새해 계획표 추가</li>
+<li>2026년 11월: 어르신 두뇌 활동지 13종, 카드내역 가계부 정리·영수증 사진 A4 붙이기 도구 추가</li>
+<li>2026년 11월: 사이트 공개 (사직서·차용증·위임장·견적서 등 13종으로 시작)</li>
+</ul>
+<h2>오류 제보·양식 요청</h2>
+<p>칸이 잘못됐거나 인쇄가 어긋나는 양식, 새로 있었으면 하는 양식이 있으면 <a href="{url('/contact/')}">문의</a> 페이지의 메일로 알려 주세요. 확인되는 대로 고치고 위 업데이트 기록에 남기겠습니다.</p>
+<p class="small">양식과 작성법은 일반적인 참고용입니다. 회사·기관에 정해진 양식이 있으면 그 양식을 우선 사용해 주세요.</p>
 """, menus)
     static_page("/terms/", "이용 안내", "양식 이용 안내와 책임의 한계", """
 <h2>양식의 성격</h2>
@@ -526,10 +614,18 @@ def main():
 <h2>4. 문의</h2>
 <p>개인정보 관련 문의: {esc(CONTACT_EMAIL)}</p>
 <p>시행일: {PRIVACY_FROM}</p>""", menus)
-    static_page("/contact/", "문의", "문의하기", f"""
-<p>양식 오류 제보, 추가해 줬으면 하는 양식, 기타 문의는 아래 메일로 보내 주세요.</p>
+    static_page("/contact/", "문의", "양식컨닝 문의하기 — 오류 제보, 양식 요청", f"""
+<p>양식 오류 제보, 추가해 줬으면 하는 양식, 사이트 이용 중 불편한 점은 아래 메일로 보내 주세요.</p>
 <p><a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a></p>
-<p>개별 법률·노무 상담은 답변드리기 어렵습니다.</p>""", menus)
+<h2>이런 내용을 보내 주시면 빨리 고칠 수 있어요</h2>
+<ul>
+<li><b>오류 제보</b>: 양식 이름, 어떤 칸에서 무엇이 잘못됐는지, 쓰신 기기(PC·휴대폰)와 브라우저(크롬·사파리 등). 가능하면 화면 캡처를 함께 보내 주세요.</li>
+<li><b>인쇄 문제</b>: 몇 장으로 나오는지, 어느 부분이 잘리는지, 인쇄 창의 용지·배율 설정. 먼저 <a href="{url('/guide/a4-inswae-pdf/')}">A4 인쇄·PDF 저장 요령</a>을 확인해 보세요.</li>
+<li><b>양식 요청</b>: 필요한 양식 이름과 어디에 내는 서류인지 알려 주시면 일반적으로 쓰이는 칸을 조사해 추가를 검토합니다.</li>
+</ul>
+<h2>답변이 어려운 문의</h2>
+<p>개별 사건에 대한 법률·노무 상담, 특정 서류의 효력 판단은 답변드리기 어렵습니다. 대한법률구조공단(국번 없이 132), 고용노동부 상담센터(국번 없이 1350) 같은 공공 상담 창구를 이용해 주세요.</p>
+<p>메일에 적어 주신 내용은 답변과 사이트 개선에만 쓰고, 다른 곳에 공개하거나 넘기지 않습니다.</p>""", menus)
     write("/404.html", layout(title="페이지를 찾을 수 없어요", description="페이지를 찾을 수 없습니다", path="/404.html", menus=menus, noindex=True,
                              body=f'<h1>페이지를 찾을 수 없어요</h1><p><a href="{url("/")}">홈으로 가서 양식 찾기</a></p>'))
 
