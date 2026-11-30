@@ -766,8 +766,8 @@
  },
  "src/tools/binkan-sutja-chaeugi/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "9078787ce2bf5adf081f6d8afa8056c0"
+  "modified": "2026-11-30",
+  "hash": "4bb6beb22d92f0d1c245e2a16b996af0"
  },
  "src/tools/binkan-sutja-chaeugi/page.json": {
   "published": "2026-11-19",
@@ -776,8 +776,8 @@
  },
  "src/tools/choseong-natmal/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "9c65dfdae086b7ccff49bb697edb51f6"
+  "modified": "2026-11-30",
+  "hash": "3969eabf3799a898121b881afbe73ff4"
  },
  "src/tools/choseong-natmal/page.json": {
   "published": "2026-11-19",
@@ -786,8 +786,8 @@
  },
  "src/tools/deohagi-ppaegi-hwaldongji/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "0bca68df1f74dfe8c53fd5a76a443bc7"
+  "modified": "2026-11-30",
+  "hash": "a9719abf5d7f6470934524e7d419bd1a"
  },
  "src/tools/deohagi-ppaegi-hwaldongji/page.json": {
   "published": "2026-11-19",
@@ -796,8 +796,8 @@
  },
  "src/tools/don-gyesan-hwaldongji/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "fdf537314088fc82b5d1ac90920c4a00"
+  "modified": "2026-11-30",
+  "hash": "81ba27f5f31db6302a03be0c091eb014"
  },
  "src/tools/don-gyesan-hwaldongji/page.json": {
   "published": "2026-11-19",
@@ -821,8 +821,8 @@
  },
  "src/tools/gateun-geulja-chatgi/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "5f7ece2583aabf8481b7a1952fbedff2"
+  "modified": "2026-11-30",
+  "hash": "ac2b9647e4ef298a65ff16125fb194ba"
  },
  "src/tools/gateun-geulja-chatgi/page.json": {
   "published": "2026-11-19",
@@ -831,8 +831,8 @@
  },
  "src/tools/miro-chatgi/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "2272030294ed76d18dc8dc944abcd903"
+  "modified": "2026-11-30",
+  "hash": "c75b0372641c181844c03db3c9caab5c"
  },
  "src/tools/miro-chatgi/page.json": {
   "published": "2026-11-19",
@@ -841,8 +841,8 @@
  },
  "src/tools/natmal-chatgi-peojeul/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "ce2c109d9280e925f1233febfff9e06a"
+  "modified": "2026-11-30",
+  "hash": "c60c33ada0dcc88ba0950e207643e6b4"
  },
  "src/tools/natmal-chatgi-peojeul/page.json": {
   "published": "2026-11-19",
@@ -851,8 +851,8 @@
  },
  "src/tools/oneul-hwaldongji/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "f614e4765d03e7894a3cab738f2c5b0d"
+  "modified": "2026-11-30",
+  "hash": "4a1616815a6f919887ae2ace00c12e5d"
  },
  "src/tools/oneul-hwaldongji/page.json": {
   "published": "2026-11-19",
@@ -861,8 +861,8 @@
  },
  "src/tools/oneul-naljja-sseugi/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "5b61b743ec1177174f74746590e47087"
+  "modified": "2026-11-30",
+  "hash": "6642a1e87ddbc9ddcbee39bd310c8f20"
  },
  "src/tools/oneul-naljja-sseugi/page.json": {
   "published": "2026-11-19",
@@ -886,8 +886,8 @@
  },
  "src/tools/sigye-ilkgi-hwaldongji/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "38847315df09a0e5fb85bb0d9df7a353"
+  "modified": "2026-11-30",
+  "hash": "3f0391f3b737ce924bf6f84b62804488"
  },
  "src/tools/sigye-ilkgi-hwaldongji/page.json": {
   "published": "2026-11-19",
@@ -896,8 +896,8 @@
  },
  "src/tools/sokdam-ttara-sseugi/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "9e1f934ac504b8b09ad6002937d839be"
+  "modified": "2026-11-30",
+  "hash": "071dc2dc20e71c8dcd301c92f2864b25"
  },
  "src/tools/sokdam-ttara-sseugi/page.json": {
   "published": "2026-11-19",
@@ -906,8 +906,8 @@
  },
  "src/tools/sutja-itgi/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "d0cb6e7257fdd851cafd28a0148bb417"
+  "modified": "2026-11-30",
+  "hash": "f62e157f234727b947bf23366ff21538"
  },
  "src/tools/sutja-itgi/page.json": {
   "published": "2026-11-19",
@@ -916,8 +916,8 @@
  },
  "src/tools/swiun-sudoku/guide.html": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "27052c667d80c2f041b49dc09325e70b"
+  "modified": "2026-11-30",
+  "hash": "74e483e5a2ea747158eabab60c3ef29d"
  },
  "src/tools/swiun-sudoku/page.json": {
   "published": "2026-11-19",
