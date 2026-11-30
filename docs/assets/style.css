@@ -498,3 +498,8 @@ label.radio{font-size:14px;cursor:pointer}
 .paper.theme-e .blank{border-bottom-color:#999}
 .paper.theme-e .to{color:#e2543b}
 .paper.theme-e .box{border:1.5px solid #2b2a27}
+/* 서류 작성 가이드 글 표 */
+.article table:not([class]){border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 14px}
+.article table:not([class]) th,.article table:not([class]) td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.article table:not([class]) th{background:#fff6c9;font-weight:700;white-space:nowrap}
+@media (max-width:640px){.article table:not([class]){display:block;overflow-x:auto}}
