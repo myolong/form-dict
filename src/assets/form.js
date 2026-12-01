@@ -409,6 +409,13 @@
       while (out.length < 3) out.push("<tr>" + new Array(n + 1).join("<td>&nbsp;</td>") + "</tr>");
       return out.join("");
     }
+    if (filter === "opts") {
+      /* select 선택지를 ☑/☐ 로 모두 보여 줌 (빈 양식은 모두 ☐) */
+      var fd = (F.fields || []).filter(function (x) { return x.key === key; })[0] || {};
+      return (fd.options || []).map(function (op) {
+        return "<span class='opt'>" + (raw === op ? "☑" : "☐") + " " + esc(op) + "</span>";
+      }).join(" ");
+    }
     if (filter === "raw") return esc(raw);
     if (raw === "" || raw === 0) {
       if (filter === "date") return "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년 &nbsp;&nbsp;&nbsp;&nbsp;월 &nbsp;&nbsp;&nbsp;&nbsp;일";

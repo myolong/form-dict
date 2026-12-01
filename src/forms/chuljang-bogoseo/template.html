@@ -1,0 +1,21 @@
+<h1 class="doc-title" style="margin-bottom:6mm">출 장 보 고 서</h1>
+{{approval_box}}
+<table>
+<tr><th>부 서</th><td>{{dept}}</td><th>작 성 자</th><td>{{writer}}</td></tr>
+<tr><th>출 장 자</th><td colspan="3">{{members}}</td></tr>
+<tr><th>출장 기간</th><td colspan="3">{{start|date}} &nbsp;~&nbsp; {{end|date}}</td></tr>
+<tr><th>출 장 지</th><td>{{place}}</td><th>작 성 일</th><td>{{write_date|date}}</td></tr>
+<tr><th>출장 목적</th><td colspan="3">{{purpose}}</td></tr>
+</table>
+<table class="items" style="margin-bottom:2mm"><tr><th class="c" style="width:32mm">일 시</th><th class="c" style="width:55mm">장소 · 만난 사람</th><th class="c">한 일</th></tr>{{schedule_rows|rows3}}</table>
+<table>
+<tr><th style="height:24mm" data-grow="2">출장 결과</th><td style="white-space:pre-wrap;vertical-align:top">{{result}}</td></tr>
+<tr><th style="height:12mm" data-grow="1">향후 조치<br><span class="small">(담당·기한)</span></th><td style="white-space:pre-wrap;vertical-align:top">{{followup}}</td></tr>
+</table>
+<table class="items">
+<tr><th class="c" style="width:10mm">No</th><th class="c">경비 항목</th><th class="c" style="width:18mm">수 량</th><th class="c" style="width:28mm">단 가</th><th class="c" style="width:32mm">금 액</th></tr>
+{{items_rows}}
+<tr><th colspan="4" class="c">경비 합계</th><td class="num">{{sum_total|won}}</td></tr>
+<tr><th colspan="2" class="c">첨 부</th><td colspan="3">{{attach}}</td></tr>
+</table>
+<p class="center" style="margin-top:6mm">위와 같이 출장 결과를 보고합니다.</p>

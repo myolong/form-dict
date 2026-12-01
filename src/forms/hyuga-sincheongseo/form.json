@@ -1,0 +1,45 @@
+{
+ "title": "휴가신청서",
+ "menu": "hr",
+ "order": 8.5,
+ "aka": ["휴가신청서 양식", "연차 신청서", "반차 신청서", "휴가원", "경조사 휴가 신청서"],
+ "card": "연차·반차·경조사 휴가를 결재받는 한 장. 휴가 종류 체크",
+ "h1": "휴가신청서 양식 — 연차·반차·경조사 휴가 체크하고 바로 인쇄",
+ "seo_title": "휴가신청서 양식 무료 작성 (연차·반차·경조사, 결재란 선택)",
+ "lead": "휴가 종류를 고르고 기간·사유·업무 대행자만 적으면 결재란이 들어간 A4 휴가신청서가 완성됩니다.",
+ "description": "휴가신청서(연차 신청서) 양식을 무료로 작성하고 인쇄·PDF 저장하세요. 연차·반차·경조사·병가 체크, 결재란 칸 수 변경, 업무 인계 칸, 휴가신청서 쓰는 법과 연차 관련 근로기준법 내용을 정리했습니다.",
+ "approval_default": "신청,팀장,대표",
+ "fields": [
+  {"type": "group", "label": "결재란"},
+  {"key": "approval", "label": "결재 직위 (쉼표로 구분)", "type": "text", "default": "신청,팀장,대표", "hint": "예: 신청,팀장,이사,대표 (최대 6칸)"},
+  {"type": "group", "label": "신청인"},
+  {"key": "dept", "label": "소속 부서", "type": "text", "placeholder": "영업팀"},
+  {"key": "position", "label": "직위", "type": "text", "placeholder": "사원"},
+  {"key": "name", "label": "성명", "type": "text"},
+  {"key": "phone", "label": "휴가 중 연락처", "type": "text", "placeholder": "010-0000-0000"},
+  {"type": "group", "label": "휴가 내용"},
+  {"key": "kind", "label": "휴가 종류", "type": "select", "options": ["연차", "오전 반차", "오후 반차", "경조사 휴가", "병가", "공가", "기타"], "default": "연차"},
+  {"key": "kind_etc", "label": "기타 휴가 이름 (기타를 고른 경우)", "type": "text", "placeholder": "예: 리프레시 휴가"},
+  {"key": "start", "label": "시작일", "type": "date"},
+  {"key": "end", "label": "종료일", "type": "date"},
+  {"key": "days", "label": "사용 일수", "type": "text", "placeholder": "2일", "hint": "반차는 0.5일처럼 적어요."},
+  {"key": "remain", "label": "남은 연차 (사용 후)", "type": "text", "placeholder": "8일", "hint": "회사에서 관리하지 않으면 비워 두세요."},
+  {"key": "reason", "label": "사유", "type": "textarea", "default": "개인 사정", "hint": "연차는 '개인 사정'으로 충분한 경우가 많아요. 경조사·병가는 사유를 구체적으로 적어요."},
+  {"type": "group", "label": "업무 인계"},
+  {"key": "proxy", "label": "업무 대행자", "type": "text", "placeholder": "영업팀 대리 ○○○"},
+  {"key": "handover", "label": "인계 사항", "type": "textarea", "default": "1. \n2. ", "hint": "휴가 중 처리해야 할 일, 거래처 연락 등을 적어요."},
+  {"type": "group", "label": "신청일"},
+  {"key": "submit_date", "label": "신청일", "type": "date", "default": "today"},
+  {"key": "attach", "label": "첨부 (경조사·병가 증빙 등)", "type": "text", "placeholder": "예: 청첩장 사본 1부"}
+ ],
+ "related": ["insu-ingyeseo", "eommu-ilji", "pumuiseo"],
+ "faq": [
+  ["연차 신청서에 사유를 꼭 자세히 써야 하나요?", "연차는 근로자가 청구한 시기에 주는 것이 원칙(근로기준법 제60조제5항)이라, 보통 '개인 사정' 정도로 적어도 돼요. 다만 회사 규정에 정해진 방식이 있으면 그에 따르세요."],
+  ["회사가 신청한 날짜를 바꾸라고 할 수 있나요?", "근로기준법 제60조제5항 단서에 따라, 청구한 시기에 휴가를 주는 것이 사업 운영에 막대한 지장이 있는 경우에는 회사가 시기를 바꿀 수 있어요."],
+  ["반차도 이 양식으로 신청하나요?", "네. 휴가 종류에서 오전 반차나 오후 반차를 고르고 사용 일수에 0.5일이라고 적으면 돼요. 반차 운영 여부와 시간은 회사 규정을 따르세요."],
+  ["경조사 휴가는 며칠인가요?", "경조사 휴가는 법으로 정해진 휴가가 아니라 회사 취업규칙이나 단체협약에서 정해요. 회사 규정을 확인하고 필요한 증빙을 첨부하세요."]
+ ],
+ "sources": [
+  ["근로기준법 제60조 (국가법령정보센터)", "https://www.law.go.kr/법령/근로기준법/제60조"]
+ ]
+}
