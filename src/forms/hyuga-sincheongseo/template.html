@@ -1,0 +1,20 @@
+<h1 class="doc-title" style="margin-bottom:6mm">휴 가 신 청 서</h1>
+{{approval_box}}
+<table>
+<tr><th>소 속</th><td>{{dept}}</td><th>직 위</th><td>{{position}}</td></tr>
+<tr><th>성 명</th><td>{{name}}</td><th>비상 연락처</th><td>{{phone}}</td></tr>
+</table>
+<table>
+<tr><th>휴가 종류</th><td colspan="3">{{kind|opts}}{{#kind_etc}} ( {{kind_etc}} ){{/kind_etc}}</td></tr>
+<tr><th>기 간</th><td colspan="3">{{start|date}} &nbsp;~&nbsp; {{end|date}}</td></tr>
+<tr><th>사용 일수</th><td>{{days}}</td><th>남은 연차</th><td>{{remain}}</td></tr>
+<tr><th style="height:30mm" data-grow="1">사 유</th><td colspan="3" style="white-space:pre-wrap;vertical-align:top">{{reason}}</td></tr>
+</table>
+<table>
+<tr><th>업무 대행자</th><td>{{proxy}}</td><th>대행자 확인</th><td><span class="seal">(서명)</span></td></tr>
+<tr><th style="height:35mm" data-grow="1">인계 사항</th><td colspan="3" style="white-space:pre-wrap;vertical-align:top">{{handover}}</td></tr>
+{{#attach}}<tr><th>첨 부</th><td colspan="3">{{attach}}</td></tr>{{/attach}}
+</table>
+<p class="center" style="margin-top:8mm">위와 같이 휴가를 신청하오니 허가하여 주시기 바랍니다.</p>
+<p class="date-line">{{submit_date|date}}</p>
+<div class="sign">신청인 &nbsp; {{name}} <span class="seal">(서명 또는 인)</span></div>

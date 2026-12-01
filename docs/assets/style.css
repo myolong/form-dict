@@ -503,3 +503,5 @@ label.radio{font-size:14px;cursor:pointer}
 .article table:not([class]) th,.article table:not([class]) td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
 .article table:not([class]) th{background:#fff6c9;font-weight:700;white-space:nowrap}
 @media (max-width:640px){.article table:not([class]){display:block;overflow-x:auto}}
+
+.paper .opt{display:inline-block;margin-right:4mm;white-space:nowrap}
