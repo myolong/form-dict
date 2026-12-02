@@ -307,6 +307,21 @@ def cards(forms):
 
 
 AD = '<div class="ad-slot"></div>'
+ALL_ITEMS = []  # 양식+도구 전체 (페이지 아래 '같은 메뉴 다른 양식' 목록에 씀)
+
+
+def more_links(item, menus, skip=()):
+    """같은 메뉴의 다른 양식·도구 글자 링크 + 다른 메뉴 바로가기 (색인을 돕는 내부 링크)"""
+    menu = next(m for m in menus if m["id"] == item["menu"])
+    sib = [x for x in ALL_ITEMS if x["menu"] == item["menu"] and x["path"] != item["path"] and x.get("slug") not in skip]
+    html = ""
+    if sib:
+        html += (f'<h2>{esc(menu["title"])} 다른 양식</h2><ul class="link-list">'
+                 + "".join(f'<li><a href="{url(x["path"])}">{esc(x["title"])}</a></li>' for x in sib) + "</ul>")
+    others = [m for m in menus if m["id"] != item["menu"]]
+    html += ('<p class="menu-links"><b>다른 메뉴</b> ' + " · ".join(
+        f'<a href="{url("/" + m["id"] + "/")}">{esc(m["title"])}</a>' for m in others) + "</p>")
+    return f'<section class="more-links">{html}</section>'
 ARTICLES = []  # 서류 작성 가이드 글 (양식 페이지 아래 '함께 읽으면 좋은 가이드'에 씀)
 
 
@@ -370,6 +385,7 @@ def form_page(f, forms, menus):
 {sources_html(f.get("sources", []))}
 </article>
 {rel_html}
+{more_links(f, menus, skip=f.get("related", []))}
 """
     lds = [{
         "@context": "https://schema.org", "@type": "WebApplication", "name": f["h1"],
@@ -428,6 +444,7 @@ def tool_page(t, menus):
 {guide}
 {faq_html}
 </article>
+{more_links(t, menus)}
 """
     lds = [{
         "@context": "https://schema.org", "@type": "WebApplication", "name": t["h1"],
@@ -470,6 +487,11 @@ def article_page(a, listed, menus):
     inner = (d / "body.html").read_text(encoding="utf-8").replace('href="/', f'href="{BASE_PATH}/')
     rel = [f for f in listed if f.get("slug") in a.get("related", [])]
     rel_html = f'<section class="related"><h2>이 글에 나온 양식</h2><ul class="cards">{cards(rel)}</ul></section>' if rel else ""
+    others = [x for x in ARTICLES if x["path"] != a["path"]]
+    other_html = ('<section class="more-links"><h2>다른 서류 작성 가이드</h2><ul class="link-list">' + "".join(
+        f'<li><a href="{url(x["path"])}">{esc(x["title"])}</a></li>' for x in others) + '</ul>'
+        + '<p class="menu-links"><b>양식 메뉴</b> ' + " · ".join(
+        f'<a href="{url("/" + m["id"] + "/")}">{esc(m["title"])}</a>' for m in menus if m["id"] != "guide") + '</p></section>')
     body = f"""
 <div class="crumbs"><a href="{url('/')}">홈</a> › <a href="{url('/guide/')}">서류 작성 가이드</a></div>
 <h1>{esc(a['h1'])}</h1>
@@ -482,6 +504,7 @@ def article_page(a, listed, menus):
 {sources_html(a.get("sources", []))}
 </article>
 {rel_html}
+{other_html}
 """
     lds = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["description"],
             "inLanguage": "ko", "datePublished": pub, "dateModified": mod, "mainEntityOfPage": SITE_URL + a["path"],
@@ -510,9 +533,11 @@ def main():
     forms = read_forms()
     ARTICLES[:] = read_articles()
 
+    tools = read_tools()
+    ALL_ITEMS[:] = [t for t in tools if t["menu"] != "guide"] + forms
+    ALL_ITEMS.sort(key=lambda x: (0 if "dir" in x else 1))   # 도구는 메뉴 맨 앞
     for f in forms:
         form_page(f, forms, menus)
-    tools = read_tools()
     for t in tools:
         tool_page(t, menus)
     listed = forms + tools   # 메뉴·홈 카드에는 도구도 함께 (도구는 메뉴 맨 앞)
@@ -561,13 +586,13 @@ def main():
 <p>사직서나 위임장 하나를 쓰려고 검색하면 한글(HWP)이나 워드 파일을 내려받아야 하고, 휴대폰에서는 파일을 열기도 어려운 경우가 많습니다. 내려받은 양식도 어떤 칸에 무엇을 써야 하는지 설명이 없어 다시 검색하게 됩니다. {esc(SITE_NAME)}은 <b>칸을 채우는 화면, A4 미리보기, 칸별 작성법</b>을 한 페이지에 모아 이 과정을 한 번에 끝낼 수 있게 했습니다.</p>
 <h2>무엇을 할 수 있나요</h2>
 <ul>
-<li><b>회사·인사 서류</b>: 사직서, 근로계약서(연봉·알바), 재직·경력증명서, 경위서·시말서, 인수인계서</li>
-<li><b>약속·확인 서류</b>: 차용증, 위임장(일반·회사용·인감증명서), 합의서, 각서, 사실확인서, 내용증명</li>
-<li><b>거래 서류</b>: 견적서, 발주서, 거래명세서, 영수증 — 합계와 한글 금액(일금 ○○원정) 자동 계산</li>
-<li><b>결재·보고 서류</b>: 품의서, 지출결의서, 회의록, 업무일지, 영수증·사진 A4 붙이기</li>
-<li><b>이력서</b>: 이력서, 알바 이력서, 경력기술서</li>
-<li><b>개인·생활 양식</b>: 달력, 플래너, 습관 체크표, 가계부 정리, 명절 준비 양식</li>
-<li><b>어르신 두뇌 활동지</b>: 큰 글씨 계산, 숫자 잇기, 글자 찾기 등 매번 새로 만들어지는 활동지</li>
+<li><b><a href="{url('/hr/')}">회사·인사 서류</a></b>: 사직서, 근로계약서(연봉·알바), 재직·경력증명서, 경위서·시말서, 인수인계서</li>
+<li><b><a href="{url('/proxy/')}">약속·확인 서류</a></b>: 차용증, 위임장(일반·회사용·인감증명서), 합의서, 각서, 사실확인서, 내용증명</li>
+<li><b><a href="{url('/trade/')}">거래 서류</a></b>: 견적서, 발주서, 거래명세서, 영수증 — 합계와 한글 금액(일금 ○○원정) 자동 계산</li>
+<li><b><a href="{url('/approval/')}">결재·보고 서류</a></b>: 품의서, 지출결의서, 회의록, 업무일지, 영수증·사진 A4 붙이기</li>
+<li><b><a href="{url('/resume/')}">이력서</a></b>: 이력서, 알바 이력서, 경력기술서</li>
+<li><b><a href="{url('/personal/')}">개인·생활 양식</a></b>: 달력, 플래너, 습관 체크표, 가계부 정리, 명절 준비 양식</li>
+<li><b><a href="{url('/senior/')}">어르신 두뇌 활동지</a></b>: 큰 글씨 계산, 숫자 잇기, 글자 찾기 등 매번 새로 만들어지는 활동지</li>
 <li><b><a href="{url('/guide/')}">서류 작성 가이드</a></b>: 어떤 서류를 언제, 어떤 순서로 쓰는지 정리한 글</li>
 </ul>
 <h2>양식을 만드는 기준</h2>
