@@ -497,6 +497,7 @@ def article_page(a, listed, menus):
 <h1>{esc(a['h1'])}</h1>
 <p class="lead">{esc(a['lead'])}</p>
 {date_line(pub, mod)}
+{answer_box(a.get('answer'))}
 <article class="article" style="margin-top:0">
 {inner}
 {AD}
@@ -507,6 +508,7 @@ def article_page(a, listed, menus):
 {other_html}
 """
     lds = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["description"],
+            **({"abstract": a["answer"]} if a.get("answer") else {}),
             "inLanguage": "ko", "datePublished": pub, "dateModified": mod, "mainEntityOfPage": SITE_URL + a["path"],
             "author": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"},
             "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"}}]
@@ -517,8 +519,47 @@ def article_page(a, listed, menus):
                             path=a["path"], body=body, menus=menus, active="guide", json_ld=lds))
 
 
-def static_page(path, title, description, inner, menus, noindex=False):
-    write(path, layout(title=title, description=description, path=path, menus=menus, noindex=noindex,
+def answer_box(text):
+    """글 맨 위 '핵심 답' 상자. AI 답변·검색 요약이 첫 문단을 가장 많이 인용하므로 답을 먼저 보여 준다."""
+    if not text:
+        return ""
+    return f'<p class="answer"><span class="answer-tag">핵심 답</span> {esc(text)}</p>'
+
+
+def org_ld():
+    return {
+        "@context": "https://schema.org", "@type": "Organization", "@id": SITE_URL + "/#org", "name": SITE_NAME,
+        "url": SITE_URL + "/", "logo": SITE_URL + "/assets/icon-512.png", "email": CONTACT_EMAIL, "description": SITE_TAGLINE,
+    }
+
+
+# AI 검색·답변 서비스 크롤러. 모두 허용한다는 것을 이름으로 적어 둔다.
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+           "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Yeti"]
+
+
+def llms_txt(menus, listed):
+    """AI가 사이트 구성을 한 번에 파악하도록 돕는 /llms.txt (llmstxt.org 형식)."""
+    out = [f"# {SITE_NAME}", "", f"> {SITE_TAGLINE}. 사직서·근로계약서·차용증·위임장·견적서 같은 자주 쓰는 문서 양식을 회원가입·다운로드 없이 브라우저에서 바로 작성하고 A4로 인쇄·PDF 저장하는 무료 한국어 사이트입니다.", ""]
+    out += [
+        "- 각 양식 페이지에는 입력 칸, A4 미리보기, 칸별 작성법, 자주 묻는 질문, 확인한 법령 출처(국가법령정보센터)가 함께 있습니다.",
+        "- 입력한 내용은 서버로 보내지 않고 이용자 브라우저에만 저장됩니다. 특정 상품·업체를 추천하지 않으며, 개별 사건의 법률 판단은 하지 않습니다.",
+        f"- 인용할 때는 해당 페이지 주소를 출처로 남겨 주세요. 오류 제보: {CONTACT_EMAIL}",
+        "",
+    ]
+    for m in menus:
+        fs = [f for f in listed if f["menu"] == m["id"]]
+        if not fs:
+            continue
+        out += [f"## {m['title']}", ""]
+        out += [f"- [{f.get('seo_title') or f['h1']}]({SITE_URL}{f['path']}): {f.get('answer') or f.get('lead') or f['description']}" for f in fs]
+        out.append("")
+    out += ["## 사이트 정보", "", f"- [사이트 소개]({SITE_URL}/about/): 양식을 만드는 기준, 업데이트 기록", f"- [이용 안내]({SITE_URL}/terms/)", f"- [문의]({SITE_URL}/contact/)", ""]
+    return "\n".join(out)
+
+
+def static_page(path, title, description, inner, menus, noindex=False, json_ld=None):
+    write(path, layout(title=title, description=description, path=path, menus=menus, noindex=noindex, json_ld=json_ld,
                        body=f'<article class="article" style="margin-top:0"><h1 style="margin-top:20px">{esc(title)}</h1>{inner}</article>'))
 
 
@@ -577,7 +618,9 @@ def main():
     write("/", layout(title=SITE_NAME, page_title=f"{SITE_NAME} - {SITE_TAGLINE}",
                       description="사직서, 차용증, 위임장, 재직증명서, 견적서, 거래명세서 등 자주 쓰는 문서 양식을 회원가입·다운로드 없이 바로 작성하고 인쇄·PDF 저장하는 무료 사이트.",
                       path="/", body=home, menus=menus, scripts=f'<script src="{asset("/assets/home.js")}"></script>',
-                      json_ld=[{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"}]))
+                      json_ld=[{"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "/#site", "name": SITE_NAME,
+                                "url": SITE_URL + "/", "inLanguage": "ko", "description": SITE_TAGLINE, "publisher": {"@id": SITE_URL + "/#org"}},
+                               org_ld()]))
 
     # 안내 페이지
     static_page("/about/", "사이트 소개", f"{SITE_NAME} 소개 — 만든 이유, 양식을 만드는 기준, 업데이트 기록", f"""
@@ -608,6 +651,10 @@ def main():
 <li>특정 상품·업체를 추천하거나 광고성 링크를 넣지 않습니다.</li>
 <li>개별 사건에 대한 법률·노무 판단을 하지 않습니다. 분쟁이 있으면 대한법률구조공단(132), 고용노동부 상담센터(1350) 같은 공공 상담 창구를 안내합니다.</li>
 </ul>
+<h2>누가 운영하나요</h2>
+<p>{esc(SITE_NAME)}은 회사·생활 서류를 자주 쓰는 사람의 눈높이로 개인이 운영합니다. 특정 기업·기관과 제휴하지 않으며, 문의는 <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>로 받습니다. 서류 작성 가이드는 글 맨 위 '핵심 답'에 결론을 먼저 적고, 법령 내용은 조문 번호와 원문 링크를 함께 남깁니다.</p>
+<h2>인용과 출처 표기</h2>
+<p>작성법과 가이드의 일부는 블로그, 커뮤니티, AI 답변 등에서 인용해도 됩니다. 인용할 때는 사이트 이름과 해당 페이지 주소를 출처로 남겨 주세요. 전체 양식·가이드 목록은 <a href="{url('/llms.txt')}">llms.txt</a>에서 한 번에 볼 수 있습니다.</p>
 <h2>최근 업데이트</h2>
 <ul>
 <li>2026년 12월: 가이드 글 4편 추가(근로계약서 필수 항목, 사직서 제출 시기, 연차 신청, 재직·경력증명서 요청), 이용 안내·개인정보처리방침 보강</li>
@@ -619,7 +666,8 @@ def main():
 <h2>오류 제보·양식 요청</h2>
 <p>칸이 잘못됐거나 인쇄가 어긋나는 양식, 새로 있었으면 하는 양식이 있으면 <a href="{url('/contact/')}">문의</a> 페이지의 메일로 알려 주세요. 확인되는 대로 고치고 위 업데이트 기록에 남기겠습니다.</p>
 <p class="small">양식과 작성법은 일반적인 참고용입니다. 회사·기관에 정해진 양식이 있으면 그 양식을 우선 사용해 주세요.</p>
-""", menus)
+""", menus, json_ld=[{"@context": "https://schema.org", "@type": "AboutPage", "name": "사이트 소개", "url": SITE_URL + "/about/",
+                     "inLanguage": "ko", "about": {"@id": SITE_URL + "/#org"}}, org_ld()])
     static_page("/terms/", "이용 안내", "양식 이용 안내와 책임의 한계", f"""
 <p>{esc(SITE_NAME)}(이하 '사이트')는 회사 업무, 개인 생활, 거래·계약에 자주 쓰는 문서를 A4 한 장으로 바로 만들 수 있게 돕는 무료 양식 사이트입니다. 회원 가입 없이 누구나 쓸 수 있으며, 이용하는 동안 아래 내용을 함께 확인해 주세요.</p>
 <h2>1. 무료 이용과 저작권</h2>
@@ -698,7 +746,9 @@ def main():
         f"<link>{esc(SITE_URL)}/</link><description>{esc(SITE_TAGLINE)}</description><language>ko</language>"
         f"{items}</channel></rss>\n", encoding="utf-8")
     save_dates()
-    robots = f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n"
+    robots = "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\n\nUser-agent: *\nAllow: /\n\n"
+    robots += f"Sitemap: {SITE_URL}/sitemap.xml\n"
+    (OUT / "llms.txt").write_text(llms_txt(menus, listed), encoding="utf-8")
     if DAUM_VERIFICATION:
         robots += f"\n{DAUM_VERIFICATION}\n"
     (OUT / "robots.txt").write_text(robots, encoding="utf-8")
