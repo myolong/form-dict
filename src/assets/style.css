@@ -514,3 +514,7 @@ label.radio{font-size:14px;cursor:pointer}
 .menu-links{font-size:.92rem;line-height:1.9;margin:6px 0 0}
 .menu-links b{margin-right:6px}
 @media print{.more-links{display:none}}
+
+/* 글 맨 위 핵심 답 (AI 답변·검색 요약 인용용) */
+.answer{margin:14px 0 22px;padding:14px 16px;background:var(--card,#fff);border-left:5px solid var(--brand,#e2543b);border-radius:var(--radius,6px);box-shadow:0 1px 0 rgba(0,0,0,.06);line-height:1.7}
+.answer-tag{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--brand,#e2543b);color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
