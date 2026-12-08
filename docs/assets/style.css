@@ -518,3 +518,23 @@ label.radio{font-size:14px;cursor:pointer}
 /* 글 맨 위 핵심 답 (AI 답변·검색 요약 인용용) */
 .answer{margin:14px 0 22px;padding:14px 16px;background:var(--card,#fff);border-left:5px solid var(--brand,#e2543b);border-radius:var(--radius,6px);box-shadow:0 1px 0 rgba(0,0,0,.06);line-height:1.7}
 .answer-tag{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--brand,#e2543b);color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
+
+/* 상장·표창장 (자체 디자인: 이중 테두리 + 모서리 장식) */
+.paper.cert-paper{padding:12mm}
+.paper .cert{--c:#9a7b2f;position:relative;height:271mm;border:2.2mm double var(--c);padding:5mm;box-sizing:border-box}
+.paper .cert[data-c="남색"]{--c:#1f3a68}.paper .cert[data-c="빨강"]{--c:#a3262a}.paper .cert[data-c="초록"]{--c:#2f6b3e}
+.paper .cert-in{height:100%;border:.5mm solid var(--c);box-sizing:border-box;padding:16mm 16mm 14mm;display:flex;flex-direction:column;position:relative}
+.paper .cert-in::before,.paper .cert-in::after,.paper .cert-corner::before,.paper .cert-corner::after{content:"";position:absolute;width:13mm;height:13mm;border:.9mm solid var(--c)}
+.paper .cert-in::before{top:3mm;left:3mm;border-right:0;border-bottom:0}
+.paper .cert-in::after{top:3mm;right:3mm;border-left:0;border-bottom:0}
+.paper .cert-corner::before{bottom:3mm;left:3mm;border-right:0;border-top:0}
+.paper .cert-corner::after{bottom:3mm;right:3mm;border-left:0;border-top:0}
+.paper .cert-no{font-size:11pt;margin:0}
+.paper .cert-title{font-size:40pt;font-weight:800;text-align:center;letter-spacing:16mm;padding-left:16mm;margin:10mm 0 4mm;color:var(--c)}
+.paper .cert-award{text-align:center;font-size:17pt;font-weight:700;margin:0 0 12mm;letter-spacing:1mm}
+.paper .cert-who{text-align:right;font-size:14pt;line-height:2;margin:0 4mm 12mm 0}
+.paper .cert-who b{font-size:18pt;letter-spacing:2mm;margin-left:3mm}
+.paper .cert-body{font-size:15pt;line-height:2.1;white-space:pre-wrap;word-break:keep-all;text-align:justify;margin:0 2mm;flex:1}
+.paper .cert-date{text-align:center;font-size:14pt;margin:6mm 0 10mm}
+.paper .cert-from{text-align:center;font-size:17pt;font-weight:700;letter-spacing:1mm;line-height:1.9}
+.paper .cert-seal{display:inline-flex;align-items:center;justify-content:center;width:17mm;height:17mm;border:.5mm dashed #b33;border-radius:50%;color:#b33;font-size:9pt;font-weight:400;letter-spacing:0;margin-left:3mm;vertical-align:middle}
