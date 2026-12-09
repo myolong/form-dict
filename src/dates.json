@@ -46,8 +46,18 @@
  },
  "src/articles/gyeongwi-simal-chai/body.html": {
   "published": "2026-11-30",
-  "modified": "2026-11-30",
-  "hash": "d5cb0f4f6b851a0b408ce1bb6392698b"
+  "modified": "2026-12-09",
+  "hash": "97712d02a3fb5803735ca0e3dcc333e9"
+ },
+ "src/articles/gyeongwiseo-yemun/article.json": {
+  "published": "2026-12-09",
+  "modified": "2026-12-09",
+  "hash": "ca7048f4fde751adcb6abfeb0db8e064"
+ },
+ "src/articles/gyeongwiseo-yemun/body.html": {
+  "published": "2026-12-09",
+  "modified": "2026-12-09",
+  "hash": "552d98b3dd72f50b04966c3baff5de51"
  },
  "src/articles/iryeokseo-sunseo/article.json": {
   "published": "2026-11-30",
@@ -341,8 +351,8 @@
  },
  "src/forms/gyeongwiseo/guide.html": {
   "published": "2026-11-05",
-  "modified": "2026-11-30",
-  "hash": "af6d52999a976df1c296a609eaa5a384"
+  "modified": "2026-12-09",
+  "hash": "73c2a16ce1df8db90eb51927478bc5aa"
  },
  "src/forms/gyeongwiseo/template.html": {
   "published": "2026-11-05",
