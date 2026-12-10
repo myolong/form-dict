@@ -541,3 +541,10 @@ label.radio{font-size:14px;cursor:pointer}
 .paper .cert-title{white-space:nowrap}
 .paper .cert-title[data-k="표창장"],.paper .cert-title[data-k="감사장"]{letter-spacing:10mm;padding-left:10mm}
 .paper .cert-title[data-k="칭찬 상장"]{letter-spacing:4mm;padding-left:4mm;word-spacing:-2mm}
+
+/* 송년회·신년회 안내문 */
+.paper .party-org{text-align:center;font-size:12pt;margin:2mm 0 0;letter-spacing:1mm}
+.paper .party-title{letter-spacing:4mm;margin:2mm 0 3mm;padding-bottom:3mm;border-bottom:.8mm double #000}
+.paper .party-slogan{text-align:center;font-size:15pt;font-weight:700;margin:0 0 6mm}
+.paper .party-greet{white-space:pre-wrap;text-align:center;line-height:2;margin:4mm 6mm 8mm;font-size:11.5pt;word-break:keep-all}
+.paper .party-from{text-align:center;font-size:14pt;font-weight:700;letter-spacing:1mm}
