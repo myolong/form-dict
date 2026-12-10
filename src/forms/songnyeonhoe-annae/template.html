@@ -1,0 +1,18 @@
+<div class="party">
+<p class="party-org">{{org}}</p>
+<h1 class="doc-title party-title">{{kind|raw}} 안내</h1>
+{{#slogan}}<p class="party-slogan">{{slogan}}</p>{{/slogan}}
+<p class="party-greet">{{greeting}}</p>
+<table>
+<tr><th>일 시</th><td>{{date|date}} &nbsp; {{time}}</td></tr>
+<tr><th>장 소</th><td>{{place}}{{#addr}}<br><span class="small">{{addr}}</span>{{/addr}}</td></tr>
+<tr><th>회 비</th><td>{{fee}}</td></tr>
+{{#dress}}<tr><th>복장·준비물</th><td>{{dress}}</td></tr>{{/dress}}
+<tr><th>참석 회신</th><td>{{rsvp_until|date}}까지 &nbsp;/&nbsp; {{rsvp_how}}</td></tr>
+</table>
+<table class="items"><tr><th class="c" style="width:30mm">시 간</th><th class="c">진 행 순 서</th></tr>{{program|rows2}}</table>
+{{#note}}<table><tr><th style="height:18mm" data-grow="1">기타 안내</th><td style="white-space:pre-wrap;vertical-align:top">{{note}}</td></tr></table>{{/note}}
+{{^note}}<div data-grow="1" style="height:6mm"></div>{{/note}}
+<p class="date-line">{{write_date|date}}</p>
+<p class="party-from">{{from}}</p>
+</div>

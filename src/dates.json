@@ -749,6 +749,21 @@
   "modified": "2026-11-05",
   "hash": "364aa15ba27c9ca570fc2e52b8ee2fcf"
  },
+ "src/forms/songnyeonhoe-annae/form.json": {
+  "published": "2026-12-10",
+  "modified": "2026-12-10",
+  "hash": "ffe5f756dabb35a046e79eb9fcbd1b05"
+ },
+ "src/forms/songnyeonhoe-annae/guide.html": {
+  "published": "2026-12-10",
+  "modified": "2026-12-10",
+  "hash": "18d3e96426aaf54d650e30f7470f4ebf"
+ },
+ "src/forms/songnyeonhoe-annae/template.html": {
+  "published": "2026-12-10",
+  "modified": "2026-12-10",
+  "hash": "dcd64654240b61f7c032728bac35afd5"
+ },
  "src/forms/wiimjang/form.json": {
   "published": "2026-11-05",
   "modified": "2026-11-23",
