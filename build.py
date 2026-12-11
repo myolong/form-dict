@@ -570,6 +570,9 @@ def main():
     shutil.copytree(SRC / "assets", OUT / "assets")
     shutil.copy(SRC / "assets" / "favicon.ico", OUT / "favicon.ico")  # 검색엔진이 찾는 기본 위치
     (OUT / ".nojekyll").write_text("")
+    # 검색엔진 인증 파일처럼 사이트 루트에 그대로 둘 파일 (IndexNow 키 등)
+    for f in (SRC / "root").glob("*"):
+        shutil.copy(f, OUT / f.name)
     menus = json.loads((SRC / "menus.json").read_text(encoding="utf-8"))
     forms = read_forms()
     ARTICLES[:] = read_articles()
