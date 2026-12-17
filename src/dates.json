@@ -524,6 +524,21 @@
   "modified": "2026-11-05",
   "hash": "bf6237c6afe220daa9fbde3288450339"
  },
+ "src/forms/jagisogaeseo/form.json": {
+  "published": "2026-12-17",
+  "modified": "2026-12-17",
+  "hash": "48fd53cea5adc5b729b07ecdae53dce3"
+ },
+ "src/forms/jagisogaeseo/guide.html": {
+  "published": "2026-12-17",
+  "modified": "2026-12-17",
+  "hash": "1ac9a896e73038eff18420308ab8ec76"
+ },
+ "src/forms/jagisogaeseo/template.html": {
+  "published": "2026-12-17",
+  "modified": "2026-12-17",
+  "hash": "a5da5306d3e243b59f3e8ffaea59c43e"
+ },
  "src/forms/jichul/form.json": {
   "published": "2026-11-05",
   "modified": "2026-11-07",
