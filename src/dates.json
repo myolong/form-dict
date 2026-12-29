@@ -896,8 +896,8 @@
  },
  "src/tools/binkan-sutja-chaeugi/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "c9a4249d4122cb2b4e3919924cc309f0"
+  "modified": "2026-12-29",
+  "hash": "d6b0ecf8b577c5bcb9e5697a30457634"
  },
  "src/tools/choseong-natmal/guide.html": {
   "published": "2026-11-19",
@@ -906,8 +906,8 @@
  },
  "src/tools/choseong-natmal/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "1008356d553180caf25a0aab88390184"
+  "modified": "2026-12-29",
+  "hash": "abb3f305bd3d90d2d47946594666fdcd"
  },
  "src/tools/deohagi-ppaegi-hwaldongji/guide.html": {
   "published": "2026-11-19",
@@ -916,8 +916,8 @@
  },
  "src/tools/deohagi-ppaegi-hwaldongji/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "3f69cfae8ceace06254f5732ca72b9c1"
+  "modified": "2026-12-29",
+  "hash": "ffc5bad65e248a2533d221261faa66ff"
  },
  "src/tools/don-gyesan-hwaldongji/guide.html": {
   "published": "2026-11-19",
@@ -926,8 +926,8 @@
  },
  "src/tools/don-gyesan-hwaldongji/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "8dd2539bc792d126b4ba243c0e14e568"
+  "modified": "2026-12-29",
+  "hash": "294979f769a47cbf282353bd264e01ba"
  },
  "src/tools/gagyebu-jeongri/body.html": {
   "published": "2026-11-12",
@@ -951,8 +951,8 @@
  },
  "src/tools/gateun-geulja-chatgi/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "366aeed9f77b50f5a355fd14571c5f4b"
+  "modified": "2026-12-29",
+  "hash": "f109b3b303081524fdca59e985b449b3"
  },
  "src/tools/miro-chatgi/guide.html": {
   "published": "2026-11-19",
@@ -961,8 +961,8 @@
  },
  "src/tools/miro-chatgi/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "d6e659ff531028ed36911c5139161f85"
+  "modified": "2026-12-29",
+  "hash": "9518239f79b636700545924ecf9a33b5"
  },
  "src/tools/natmal-chatgi-peojeul/guide.html": {
   "published": "2026-11-19",
@@ -971,8 +971,8 @@
  },
  "src/tools/natmal-chatgi-peojeul/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "67119019c793664b5623b7b7d359db1f"
+  "modified": "2026-12-29",
+  "hash": "9ae22e50d56245f383625d2f3a258986"
  },
  "src/tools/oneul-hwaldongji/guide.html": {
   "published": "2026-11-19",
@@ -981,8 +981,8 @@
  },
  "src/tools/oneul-hwaldongji/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "d1fbc22e168e30e413204fbdbaff08ed"
+  "modified": "2026-12-29",
+  "hash": "4fb09b22d5cac2baf3df7a506c73faca"
  },
  "src/tools/oneul-naljja-sseugi/guide.html": {
   "published": "2026-11-19",
@@ -991,8 +991,8 @@
  },
  "src/tools/oneul-naljja-sseugi/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "54f867e64e3b66e8bc4c294cef80a5cd"
+  "modified": "2026-12-29",
+  "hash": "b559ddd4dab5d5ac3f2ef41b258d6f79"
  },
  "src/tools/sajin-a4/body.html": {
   "published": "2026-11-16",
@@ -1016,8 +1016,8 @@
  },
  "src/tools/sigye-ilkgi-hwaldongji/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "6006d77ee43d3ccd5b62564b0e8f8870"
+  "modified": "2026-12-29",
+  "hash": "19ef147770bab84b430cf917ef784d89"
  },
  "src/tools/sokdam-ttara-sseugi/guide.html": {
   "published": "2026-11-19",
@@ -1026,8 +1026,8 @@
  },
  "src/tools/sokdam-ttara-sseugi/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "340b90d3825d3f06579b375c9ad39e0b"
+  "modified": "2026-12-29",
+  "hash": "1425489cfb46800e4f93afe8d3419543"
  },
  "src/tools/sutja-itgi/guide.html": {
   "published": "2026-11-19",
@@ -1036,8 +1036,8 @@
  },
  "src/tools/sutja-itgi/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "c30133f1db59a19d32828b45099ed6a0"
+  "modified": "2026-12-29",
+  "hash": "49b62714f9d691a9c00df308dea0bcae"
  },
  "src/tools/swiun-sudoku/guide.html": {
   "published": "2026-11-19",
@@ -1046,7 +1046,7 @@
  },
  "src/tools/swiun-sudoku/page.json": {
   "published": "2026-11-19",
-  "modified": "2026-11-19",
-  "hash": "f2b50692f6b2677190c18e9ac6b772d4"
+  "modified": "2026-12-29",
+  "hash": "d94b9b4e645d0ce519ae138b5343b591"
  }
 }
