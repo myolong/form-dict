@@ -136,13 +136,13 @@
  },
  "src/forms/alba-geunrogyeyakseo/form.json": {
   "published": "2026-11-06",
-  "modified": "2026-11-07",
-  "hash": "de0ee618e2bdc616e767e4b387146202"
+  "modified": "2026-12-29",
+  "hash": "fb4ab541d97aadb143efc63081bbcf6b"
  },
  "src/forms/alba-geunrogyeyakseo/guide.html": {
   "published": "2026-11-06",
-  "modified": "2026-11-06",
-  "hash": "1fd0d23ead1f5beaf094b0664d890a6d"
+  "modified": "2026-12-29",
+  "hash": "db859603dce2b3115434b130513f667f"
  },
  "src/forms/alba-geunrogyeyakseo/template.html": {
   "published": "2026-11-06",
@@ -276,8 +276,8 @@
  },
  "src/forms/georae/guide.html": {
   "published": "2026-11-05",
-  "modified": "2026-11-30",
-  "hash": "90f17dcd2dad4c220d1a606b085fbc1c"
+  "modified": "2026-12-29",
+  "hash": "7559e144e902b5d10b77268c7d42a373"
  },
  "src/forms/georae/template.html": {
   "published": "2026-11-05",
@@ -286,13 +286,13 @@
  },
  "src/forms/geunrogyeyakseo/form.json": {
   "published": "2026-11-06",
-  "modified": "2026-11-07",
-  "hash": "fd424fe4ceaf7abc0cab4951c3c2282b"
+  "modified": "2026-12-29",
+  "hash": "fccea18c118ce34d9b5300039a0901a2"
  },
  "src/forms/geunrogyeyakseo/guide.html": {
   "published": "2026-11-06",
-  "modified": "2026-11-06",
-  "hash": "a1d600305978d43a8d43720b8dc0956f"
+  "modified": "2026-12-29",
+  "hash": "4179cc958c65c333dc6ff55e76428d00"
  },
  "src/forms/geunrogyeyakseo/template.html": {
   "published": "2026-11-06",
@@ -336,8 +336,8 @@
  },
  "src/forms/gyeongryeok/guide.html": {
   "published": "2026-11-05",
-  "modified": "2026-11-23",
-  "hash": "fb9c74809d01cf46af7042bd0c6a365e"
+  "modified": "2026-12-29",
+  "hash": "0bc60308bae9bed89639ec7435fbf9a6"
  },
  "src/forms/gyeongryeok/template.html": {
   "published": "2026-11-05",
@@ -411,8 +411,8 @@
  },
  "src/forms/hoeuirok/guide.html": {
   "published": "2026-11-09",
-  "modified": "2026-11-30",
-  "hash": "adc4d85e6ed8f5026ecc421c5d2b9908"
+  "modified": "2026-12-29",
+  "hash": "9b18abbc3e4a99065677788e0752886d"
  },
  "src/forms/hoeuirok/template.html": {
   "published": "2026-11-09",
@@ -546,8 +546,8 @@
  },
  "src/forms/jichul/guide.html": {
   "published": "2026-11-05",
-  "modified": "2026-11-30",
-  "hash": "3e2e22a9a13457ddbc15897ec917202a"
+  "modified": "2026-12-29",
+  "hash": "52ac455a7295f6627a9477bd5cd3f1e1"
  },
  "src/forms/jichul/template.html": {
   "published": "2026-11-05",
@@ -591,8 +591,8 @@
  },
  "src/forms/naeyong-jeungmyeong/guide.html": {
   "published": "2026-11-27",
-  "modified": "2026-11-27",
-  "hash": "fdf30c1a6ca8ef32af0773e09f469459"
+  "modified": "2026-12-29",
+  "hash": "59d21638a2e6e114912d6daeabf734af"
  },
  "src/forms/naeyong-jeungmyeong/template.html": {
   "published": "2026-11-27",
@@ -621,8 +621,8 @@
  },
  "src/forms/pumuiseo/guide.html": {
   "published": "2026-11-06",
-  "modified": "2026-11-30",
-  "hash": "93a154f6ac100100ac8bdae869ce2001"
+  "modified": "2026-12-29",
+  "hash": "691ef68600becd78d583db54bc2e188e"
  },
  "src/forms/pumuiseo/template.html": {
   "published": "2026-11-06",
@@ -756,8 +756,8 @@
  },
  "src/forms/simalseo/guide.html": {
   "published": "2026-11-05",
-  "modified": "2026-11-30",
-  "hash": "b4df9966b6c8c8451b2a595dcd6423c9"
+  "modified": "2026-12-29",
+  "hash": "6bfa6af430032d2b622c316e63a7e62f"
  },
  "src/forms/simalseo/template.html": {
   "published": "2026-11-05",
@@ -861,8 +861,8 @@
  },
  "src/forms/yeongsujeung/guide.html": {
   "published": "2026-11-07",
-  "modified": "2026-11-30",
-  "hash": "3c246d0ef5dcee556cdcad46ab73a8ae"
+  "modified": "2026-12-29",
+  "hash": "29c9c1ce49726026b2f8e16f33dc981e"
  },
  "src/forms/yeongsujeung/template.html": {
   "published": "2026-11-07",
